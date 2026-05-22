@@ -1,0 +1,29 @@
+---
+description: Always use the Supabase MCP for all database operations
+alwaysApply: true
+---
+
+# Supabase — Always Use MCP
+
+**Never use the Supabase CLI, `npx supabase db push`, or shell commands to interact with the database.** Use the Supabase MCP tools directly instead.
+
+## Project
+
+OreCharts Supabase project ID: `ptmkpxokqjmwxbjtxptn`
+
+## Tool Usage
+
+| Task | MCP tool |
+|---|---|
+| Run any SQL (queries, DDL, DML) | `execute_sql` |
+| View migration history | `list_migrations` |
+| List tables | `list_tables` |
+| Get security advisors | `get_advisors` |
+| View recent logs | `get_logs` |
+
+## Rules
+
+- Use `execute_sql` for **all** schema changes, data queries, and seeds.
+- Do NOT use `apply_migration` — it creates migration history entries on every call and blocks iteration.
+- After making schema changes via `execute_sql`, verify with a follow-up `execute_sql` query.
+- Always pass `project_id: "ptmkpxokqjmwxbjtxptn"` to every MCP call.

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [
+    {
+      "path": "/api/cron/digest",
+      "schedule": "0 11 * * *"
+    },
+    {
+      "path": "/api/cron/digest",
+      "schedule": "0 13 * * *"
+    },
+    {
+      "path": "/api/cron/email-digest",
+      "schedule": "0 14 * * *"
+    },
+    {
+      "path": "/api/cron/fund-entries",
+      "schedule": "15 14 * * 1-5"
+    },
+    {
+      "path": "/api/cron/fund-execute-open",
+      "schedule": "45 14 * * 1-5"
+    },
+    {
+      "path": "/api/cron/fund-eod",
+      "schedule": "15 21 * * 1-5"
+    }
+  ]
+}
